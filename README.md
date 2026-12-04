@@ -11,15 +11,15 @@ Works in X & Wayland, and has awareness of which app is focused so that app-spec
 - libudev
 - [keyd](https://github.com/rvaiya/keyd) 2.2+ (for KDE Plasma/Wayland app-specific bindings, use 2.5.0+)
 
-# KDE Plasma (Wayland)
+# Wayland support (GNOME & KDE Plasma)
 
-On the `kde-plasma-wayland` branch, the config targets KDE Plasma on Wayland:
+The config works on Wayland for both GNOME and KDE Plasma:
 
-- `Cmd-Space` opens **KRunner** (via `Alt-F1`). Alternatively, rebind the Meta key to KRunner in the Application Launcher widget settings.
-- `Cmd-Tab` switches windows via KWin's `Alt-Tab`; while held, `Cmd-Backtick` sends `Alt-Shift-Tab` (previous window).
-- The Meta key is unbound from Plasma's application menu by `install.sh` (via `kwinrc` `ModifierOnlyShortcuts`).
+- `install.sh` picks the matching keyd config variant automatically: `keyd/default.conf` for GNOME, `keyd/default-kde-plasma.conf` for KDE Plasma (`XDG_CURRENT_DESKTOP`).
+- **GNOME**: `Cmd-Space` opens the Activities overview (`Meta-Slash`), `Cmd-Tab` switches applications via `Meta-Tab`. The Meta overlay key is disabled via `gsettings`.
+- **KDE Plasma**: `Cmd-Space` opens **KRunner** (`Alt-F1`), `Cmd-Tab` switches windows via KWin's `Alt-Tab`; while held, `Cmd-Backtick` sends `Alt-Shift-Tab` (previous window). The Meta key is unbound from Plasma's application menu via `kwinrc` `ModifierOnlyShortcuts`.
 - `install.sh` also adds a `keyd-application-mapper` autostart entry (on GNOME it installs a shell extension automatically instead).
-- App-specific configs use Wayland app IDs (`org.kde.konsole`, `org.kde.dolphin`, ...) and wildcards so they match on X11 and Wayland alike, e.g. `[*firefox*]`, `[code*]`, `[gnome-terminal*]`.
+- App-specific configs use Wayland app IDs and wildcards so they match on X11 and Wayland alike: `[org.gnome.Terminal*]`, `[gnome-terminal*]`, `[org.kde.konsole]`, `[org.kde.dolphin]`, `[*firefox*]`, `[code*]`, ...
 
 ## Installation
 

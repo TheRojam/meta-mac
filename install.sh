@@ -13,8 +13,15 @@ else
   gsettings set org.gnome.mutter overlay-key ''
 fi
 
+# Pick the keyd config variant matching the current desktop
+# (default.conf = GNOME, default-kde-plasma.conf = KDE Plasma)
+CONF="keyd/default.conf"
+if [[ "${XDG_CURRENT_DESKTOP:-}" == *"KDE"* ]]; then
+  CONF="keyd/default-kde-plasma.conf"
+fi
+
 sudo mkdir -p /etc/keyd/
-sudo cp keyd/default.conf /etc/keyd/default.conf
+sudo cp "$CONF" /etc/keyd/default.conf
 
 # Construct the app.conf file from apps/*.conf dir
 DIR="$HOME/.config/keyd/"
